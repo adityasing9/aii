@@ -110,9 +110,73 @@ echo "Explain HTTP status codes" | npx ask-aii --short
 - Linux & macOS terminals
 - SSH remote sessions
 - VS Code integrated terminal
-- Jupyter Terminal & non-interactive Jupyter Notebook shell commands (`!npx -y aii --short "..."`)
+- Jupyter Terminal & non-interactive Jupyter Notebook shell commands (`!npx -y ask-aii --short "..."`)
 
 Requires **Node.js 22 or newer**.
+
+---
+
+## Running in Jupyter (Windows, Linux, macOS, Android Termux)
+
+### 1. Jupyter Notebook / JupyterLab Cells (Non-Interactive)
+
+Use `!` in any Python notebook cell to ask a single question (prints clean plain-text output without banners or spinners):
+
+```python
+!npx -y ask-aii --short "Explain DBMS normalization"
+!npx -y ask-aii --code "Write a Python binary search"
+!npx -y ask-aii --study "Explain Bayes theorem for 5 marks"
+```
+
+Or capture the response in Python:
+
+```python
+import subprocess
+
+answer = subprocess.check_output(
+    ["npx", "-y", "ask-aii", "--short", "What is TCP/IP?"],
+    text=True
+)
+print(answer)
+```
+
+### 2. Jupyter Terminal (Interactive Chat)
+
+In JupyterLab (**File → New → Terminal**) or Classic Notebook (**New → Terminal**), launch the full interactive session:
+
+```bash
+npx -y ask-aii
+```
+
+### 3. Platform Setup Notes
+
+- **Windows:**
+  1. Install Node.js 22+ (e.g., `winget install OpenJS.NodeJS.LTS` or from nodejs.org).
+  2. Restart Jupyter so its `PATH` picks up `node` and `npx`.
+  3. In notebook cells (`cmd.exe`), wrap prompts in double quotes: `!npx -y ask-aii --short "Explain HTTP"`.
+
+- **Linux:**
+  1. Install Node.js 22+ (via `nvm install 22` or NodeSource/distro packages) and verify `node -v`.
+  2. Start `jupyter lab` or `jupyter notebook` from that shell so `npx` is on `PATH`.
+  3. Use `!npx -y ask-aii --short "..."` in cells, `%%bash` with piped input, or `npx -y ask-aii` in Jupyter Terminal.
+
+- **macOS:**
+  1. Install Node.js 22+ (e.g., `brew install node` or `nvm install 22`) and verify `node -v`.
+  2. Start Jupyter from Terminal and run `!npx -y ask-aii --short "..."` in a cell or `npx -y ask-aii` in Jupyter Terminal.
+
+- **Android (Termux):**
+  1. Install Termux (from F-Droid or GitHub Releases) and update packages:
+     ```bash
+     pkg update && pkg upgrade -y
+     pkg install -y nodejs-lts python
+     pip install notebook
+     ```
+  2. Confirm Node.js is 22+ with `node -v`.
+  3. Start Jupyter without a browser and open the printed `http://localhost:8888/...` URL in your Android browser:
+     ```bash
+     jupyter notebook --no-browser
+     ```
+  4. Run `!npx -y ask-aii --short "Explain Big-O notation"` in a notebook cell, or open **New → Terminal** in Jupyter (or another Termux session) and run `npx -y ask-aii` (add `--plain` if you prefer ASCII-only formatting on mobile).
 
 ---
 

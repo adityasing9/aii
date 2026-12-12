@@ -60,36 +60,14 @@ function paint(text, code, useColor) {
 }
 
 /**
- * Render the startup banner.
+ * Render the minimal startup header.
  */
 export function renderBanner(caps) {
-  const { useColor, useUnicode } = caps;
-
-  const box = useUnicode
-    ? [
-        '╔══════════════════════════════════════╗',
-        '║                 AII                  ║',
-        '║       Your AI Terminal Assistant     ║',
-        '╚══════════════════════════════════════╝'
-      ]
-    : [
-        '+--------------------------------------+',
-        '|                 AII                  |',
-        '|       Your AI Terminal Assistant     |',
-        '+--------------------------------------+'
-      ];
-
-  const sep = useUnicode ? '•' : '*';
-  const tagline = `  Study ${sep} Code ${sep} Learn ${sep} Explore`;
+  const { useColor } = caps;
 
   const lines = [
     '',
-    ...box.map((line) => paint(line, `${ANSI.bold}${ANSI.cyan}`, useColor)),
-    '',
-    paint(tagline, ANSI.dim, useColor),
-    '',
-    paint('  Type /help for available commands.', ANSI.gray, useColor),
-    paint('  Type /exit to quit.', ANSI.gray, useColor),
+    `${paint(APP_NAME, `${ANSI.bold}${ANSI.cyan}`, useColor)} ${paint('— Type /help for available commands, /exit to quit.', ANSI.gray, useColor)}`,
     ''
   ];
 

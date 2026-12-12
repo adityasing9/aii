@@ -55,14 +55,16 @@ test('CLI with empty piped stdin exits 1 gracefully', () => {
   assert.ok(res.stderr.includes('No prompt provided'));
 });
 
-test('UI renders plain ASCII banner and wraps markdown/code responses', () => {
+test('UI renders minimal plain header and wraps markdown/code responses', () => {
   const plainCaps = detectCapabilities({ plain: true, stdout: { isTTY: true, columns: 60 }, env: {} });
   assert.equal(plainCaps.useColor, false);
   assert.equal(plainCaps.useUnicode, false);
 
   const banner = renderBanner(plainCaps);
-  assert.ok(banner.includes('+--------------------------------------+'));
   assert.ok(banner.includes('AII'));
+  assert.ok(banner.includes('/help'));
+  assert.ok(!banner.includes('╔'));
+  assert.ok(!banner.includes('Study'));
 
   const formatted = formatResponse(
     'Here is a quick example:\n\n```python\nprint("hello")\n```\n\nIt prints hello.',

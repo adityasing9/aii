@@ -37,15 +37,7 @@ aii
 ### Interactive Mode
 
 ```text
-╔══════════════════════════════════════╗
-║                 AII                  ║
-║       Your AI Terminal Assistant     ║
-╚══════════════════════════════════════╝
-
-  Study • Code • Learn • Explore
-
-  Type /help for available commands.
-  Type /exit to quit.
+AII — Type /help for available commands, /exit to quit.
 
 You > Explain Naive Bayes algorithm
 

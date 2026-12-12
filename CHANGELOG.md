@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.1] - 2026-12-12
+
+### Changed
+- Replaced the multi-line ASCII startup banner box and tagline with a minimal single-line startup header.
+- Added Jupyter Notebook and Jupyter Terminal setup instructions for Windows, Linux, macOS, and Android (Termux) in `README.md`.
+
 ## [1.0.0] - 2026-12-12
 
 ### Added

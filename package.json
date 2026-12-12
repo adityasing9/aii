@@ -1,0 +1,39 @@
+{
+  "name": "ask-aii",
+  "version": "1.0.0",
+  "description": "Lightweight AI terminal assistant for studying, coding and learning",
+  "type": "module",
+  "bin": {
+    "aii": "bin/aii.js",
+    "ask-aii": "bin/aii.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "start": "node ./bin/aii.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ai",
+    "llm",
+    "cli",
+    "terminal",
+    "chatbot",
+    "study",
+    "coding",
+    "pollinations"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adityasing9/aii.git"
+  }
+}

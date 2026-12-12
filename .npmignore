@@ -1,0 +1,8 @@
+tests/
+.github/
+.vscode/
+coverage/
+*.tgz
+*.log
+.env
+.env.*
